@@ -137,6 +137,15 @@ texto del botón es el de `text` o empieza por él); el botón principal del sis
 (por ejemplo, A = «Onboarding» y B = «Onboarding corto»). El simulador descarga estos archivos de GitHub, así que
 basta con publicar. Si un prototipo no se puede exportar, se avisa en el registro de la publicación pero no la para.
 
+**El simulador usa el prototipo de verdad, no la copia.** Cada prototipo tiene un enlace publicado
+(`https://14jordiux.github.io/design-system-creator/#/p/<sistema>/<prototipo>`, en su página → Compartir → «Enlace para
+el simulador»). Ese enlace es el que se pega en el simulador para la variante A o B: el simulador lo abre tal cual (se
+ve e interactúa igual que aquí) y la exportación de arriba solo le sirve para saber qué pantallas hay. Para que lo
+pueda leer, la página a pantalla completa marca, sin cambiar nada de lo que se ve, `data-sim-pantalla` en el `<body>`
+(la pantalla que se ve), `data-sim-destino="<pantalla>"` y `data-sim-accion` en los botones de `meta.links` (misma
+regla que arriba), salta de pantalla si cambia `?pantalla=` en la dirección y avisa a la ventana que la contiene
+(`postMessage({ tipo: "dsc-pantalla", pantalla })`).
+
 ## La ficha (`system.json`)
 
 | Campo | Qué es | Ejemplo |
