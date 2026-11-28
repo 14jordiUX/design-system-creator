@@ -144,7 +144,7 @@ ve e interactúa igual que aquí) y la exportación de arriba solo le sirve para
 pueda leer, la página a pantalla completa marca, sin cambiar nada de lo que se ve, `data-sim-pantalla` en el `<body>`
 (la pantalla que se ve), `data-sim-destino="<pantalla>"` y `data-sim-accion` en los botones de `meta.links` (misma
 regla que arriba), salta de pantalla si cambia `?pantalla=` en la dirección y avisa a la ventana que la contiene
-(`postMessage({ tipo: "dsc-pantalla", pantalla })`).
+(`postMessage({ tipo: "dscPantalla", pantalla })`).
 
 ## La ficha (`system.json`)
 

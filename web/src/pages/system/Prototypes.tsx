@@ -683,7 +683,7 @@ function Fullscreen({ ds, p, mode, start }: { ds: NonNullable<ReturnType<typeof 
 //   <body data-sim-pantalla="<id>">  la pantalla que se ve
 //   data-sim-destino="<id>"           en los botones de `meta.links`: a qué pantalla llevan (el simulador no lee el código)
 //   data-sim-accion                   el botón principal del sistema (variante «default») es el paso siguiente; los demás, secundarios
-// Además avisa a la ventana que lo contiene (postMessage { tipo: "dsc-pantalla" }) y deja window.__dscPrototipo.
+// Además avisa a la ventana que lo contiene (postMessage { tipo: "dscPantalla" }) y deja window.__dscPrototipo.
 // Es la misma regla que la exportación a HTML (scripts/export_journey.mjs) y no cambia nada de lo que se ve.
 function useSimMarks(box: React.RefObject<HTMLDivElement | null>, systemId: string, p: Prototype, screen: string) {
   useEffect(() => {
@@ -712,7 +712,7 @@ function useSimMarks(box: React.RefObject<HTMLDivElement | null>, systemId: stri
     ;(window as unknown as { __dscPrototipo: unknown }).__dscPrototipo = {
       sistema: systemId, prototipo: p.slug, pantalla: screen, pantallas: p.meta.screens.map((s) => s.id),
     }
-    if (window.parent !== window) window.parent.postMessage({ tipo: "dsc-pantalla", sistema: systemId, prototipo: p.slug, pantalla: screen }, "*")
+    if (window.parent !== window) window.parent.postMessage({ tipo: "dscPantalla", sistema: systemId, prototipo: p.slug, pantalla: screen }, "*")
     return () => obs.disconnect()
   }, [box, systemId, p, screen])
 }
