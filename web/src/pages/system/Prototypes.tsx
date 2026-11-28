@@ -393,6 +393,8 @@ function Share({ p, systemId, systemName, mode, view }: { p: Prototype; systemId
           </Select>
         </div>
         <CopyRow id="proto-url" label="Enlace" value={url} />
+        {/* Siempre el de la web publicada (aunque estés en el editor del PC): es el que se pega en el simulador */}
+        <CopyRow id="proto-sim" label="Enlace para el simulador de usuarios sintéticos (variante A o B de un test)" value={`${siteUrl()}/#/p/${systemId}/${p.slug}`} />
         <div className="flex flex-wrap gap-gap-sm">
           <Button variant="outline" asChild>
             <a href={url} target="_blank" rel="noreferrer"><ExternalLink />Abrir a pantalla completa</a>
@@ -665,9 +667,52 @@ export function PrototypeFullscreen() {
 function Fullscreen({ ds, p, mode, start }: { ds: NonNullable<ReturnType<typeof getSystem>>; p: Prototype; mode: "light" | "dark"; start?: string }) {
   useSystemTheme(ds.tokens, mode)
   const player = usePlayer(p, start)
+  const box = useRef<HTMLDivElement>(null)
+  // Si cambia «?pantalla=» en la dirección (el simulador abre así cada pantalla), se salta a esa pantalla
+  const { restart } = player
+  useEffect(() => { if (start && p.meta.screens.some((s) => s.id === start)) restart(start) }, [start]) // eslint-disable-line react-hooks/exhaustive-deps
+  useSimMarks(box, ds.meta.id, p, player.screen)
   return (
-    <div className="h-dvh w-full overflow-y-auto bg-background text-foreground">
+    <div ref={box} className="h-dvh w-full overflow-y-auto bg-background text-foreground">
       <p.Component screen={player.screen} go={player.go} />
     </div>
   )
+}
+
+// Marcas para el simulador de usuarios sintéticos, que abre este enlace tal cual (el prototipo de verdad, no una copia):
+//   <body data-sim-pantalla="<id>">  la pantalla que se ve
+//   data-sim-destino="<id>"           en los botones de `meta.links`: a qué pantalla llevan (el simulador no lee el código)
+//   data-sim-accion                   el botón principal del sistema (variante «default») es el paso siguiente; los demás, secundarios
+// Además avisa a la ventana que lo contiene (postMessage { tipo: "dsc-pantalla" }) y deja window.__dscPrototipo.
+// Es la misma regla que la exportación a HTML (scripts/export_journey.mjs) y no cambia nada de lo que se ve.
+function useSimMarks(box: React.RefObject<HTMLDivElement | null>, systemId: string, p: Prototype, screen: string) {
+  useEffect(() => {
+    const el = box.current
+    if (!el) return
+    const normal = (t: string) => t.toLocaleLowerCase("es").replace(/\s+/g, " ").trim()
+    const links = (p.meta.links ?? []).filter((l) => l.from === screen && p.meta.screens.some((s) => s.id === l.to))
+    const mark = () => {
+      document.body.setAttribute("data-sim-pantalla", screen)
+      for (const b of el.querySelectorAll<HTMLElement>("button, a")) {
+        const txt = normal(b.innerText || b.textContent || "")
+        const l = links.find((x) => txt === normal(x.text)) ?? links.find((x) => txt.startsWith(normal(x.text)))
+        if (!l) { if (b.hasAttribute("data-sim-auto")) { b.removeAttribute("data-sim-destino"); b.removeAttribute("data-sim-accion"); b.removeAttribute("data-sim-auto") } continue }
+        if (b.getAttribute("data-sim-destino") !== l.to) b.setAttribute("data-sim-destino", l.to)
+        if (!b.hasAttribute("data-sim-accion") || b.hasAttribute("data-sim-auto")) {
+          const accion = b.getAttribute("data-variant") === "default" ? "principal" : "secundaria"
+          if (b.getAttribute("data-sim-accion") !== accion) b.setAttribute("data-sim-accion", accion)
+          b.setAttribute("data-sim-auto", "")
+        }
+      }
+    }
+    mark()
+    // Los botones pueden aparecer después (un desplegable, un paso que se abre): se vuelven a marcar
+    const obs = new MutationObserver(mark)
+    obs.observe(el, { childList: true, subtree: true })
+    ;(window as unknown as { __dscPrototipo: unknown }).__dscPrototipo = {
+      sistema: systemId, prototipo: p.slug, pantalla: screen, pantallas: p.meta.screens.map((s) => s.id),
+    }
+    if (window.parent !== window) window.parent.postMessage({ tipo: "dsc-pantalla", sistema: systemId, prototipo: p.slug, pantalla: screen }, "*")
+    return () => obs.disconnect()
+  }, [box, systemId, p, screen])
 }
