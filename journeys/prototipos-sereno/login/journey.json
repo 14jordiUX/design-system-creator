@@ -1,0 +1,50 @@
+{
+  "id": "login",
+  "nombre": "Iniciar sesión",
+  "tipo": "prototipo",
+  "origen": "design-system-creator",
+  "sistemaDiseno": "sereno",
+  "fuente": "base/prototypes/login/login.tsx",
+  "descripcion": "Entrar con email y contraseña, error de contraseña, recuperar la contraseña, verificación en dos pasos y bienvenida.",
+  "nota": "Generado con scripts/export_journey.mjs desde el prototipo. No editar a mano: se cambia el prototipo y se vuelve a exportar.",
+  "pantallas": [
+    {
+      "id": "entrar",
+      "nombre": "Entrar",
+      "archivo": "index.html"
+    },
+    {
+      "id": "error",
+      "nombre": "Contraseña incorrecta",
+      "archivo": "error.html"
+    },
+    {
+      "id": "recuperar",
+      "nombre": "Recuperar contraseña",
+      "archivo": "recuperar.html"
+    },
+    {
+      "id": "enviado",
+      "nombre": "Revisa tu correo",
+      "archivo": "enviado.html"
+    },
+    {
+      "id": "codigo",
+      "nombre": "Código de verificación",
+      "archivo": "codigo.html"
+    },
+    {
+      "id": "bienvenida",
+      "nombre": "Bienvenida",
+      "archivo": "bienvenida.html"
+    }
+  ],
+  "variantes": [
+    {
+      "id": "A",
+      "nombre": "Iniciar sesión",
+      "carpeta": "A",
+      "cambios": []
+    }
+  ]
+}

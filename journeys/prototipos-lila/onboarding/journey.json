@@ -1,0 +1,40 @@
+{
+  "id": "onboarding",
+  "nombre": "Onboarding",
+  "tipo": "prototipo",
+  "origen": "design-system-creator",
+  "sistemaDiseno": "lila",
+  "fuente": "base/prototypes/onboarding/onboarding.tsx",
+  "descripcion": "Primera vez en la app: bienvenida, elegir qué te interesa y activar los avisos.",
+  "nota": "Generado con scripts/export_journey.mjs desde el prototipo. No editar a mano: se cambia el prototipo y se vuelve a exportar.",
+  "pantallas": [
+    {
+      "id": "bienvenida",
+      "nombre": "Bienvenida",
+      "archivo": "index.html"
+    },
+    {
+      "id": "intereses",
+      "nombre": "Tus intereses",
+      "archivo": "intereses.html"
+    },
+    {
+      "id": "avisos",
+      "nombre": "Avisos",
+      "archivo": "avisos.html"
+    },
+    {
+      "id": "inicio",
+      "nombre": "Ya en la app",
+      "archivo": "inicio.html"
+    }
+  ],
+  "variantes": [
+    {
+      "id": "A",
+      "nombre": "Onboarding",
+      "carpeta": "A",
+      "cambios": []
+    }
+  ]
+}
