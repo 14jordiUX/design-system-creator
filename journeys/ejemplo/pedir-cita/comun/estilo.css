@@ -749,6 +749,28 @@
   .has-\[select\:disabled\]\:opacity-disabled:has(:is(select:disabled)) {
     opacity: var(--state-opacity-disabled);
   }
+  .has-\[\>\[data-slot\=field-content\]\]\:items-start:has( > [data-slot=field-content]) {
+    align-items: flex-start;
+  }
+  .has-\[\>\[data-slot\=field\]\]\:w-full:has( > [data-slot=field]) {
+    width: 100%;
+  }
+  .has-\[\>\[data-slot\=field\]\]\:flex-col:has( > [data-slot=field]) {
+    flex-direction: column;
+  }
+  .has-\[\>\[data-slot\=field\]\]\:rounded-control:has( > [data-slot=field]) {
+    border-radius: var(--radius-control);
+  }
+  .has-\[\>\[data-slot\=field\]\]\:border-thin:has( > [data-slot=field]) {
+    border-style: solid;
+    border-width: var(--control-border-width);
+  }
+  .has-\[\>svg\]\:px-inset-lg:has( > svg) {
+    padding-inline: var(--space-inset-lg);
+  }
+  .has-\[\>svg\]\:px-inset-md:has( > svg) {
+    padding-inline: var(--space-inset-md);
+  }
   .aria-invalid\:border-destructive[aria-invalid="true"] {
     border-color: var(--color-border-feedback-danger-default);
   }
@@ -796,8 +818,74 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
+  .\[\&_svg\]\:pointer-events-none svg {
+    pointer-events: none;
+  }
+  .\[\&_svg\]\:size-icon-lg svg {
+    width: var(--size-icon-lg);
+    height: var(--size-icon-lg);
+  }
+  .\[\&_svg\]\:size-icon-md svg {
+    width: var(--size-icon-md);
+    height: var(--size-icon-md);
+  }
+  .\[\&_svg\]\:shrink-0 svg {
+    flex-shrink: 0;
+  }
+  .\[\&_svg\]\:text-muted-foreground svg {
+    color: var(--muted-foreground);
+  }
+  .\[\&_svg\:not\(\[class\*\=\'size-\'\]\)\]\:size-icon-md svg:not([class*='size-']) {
+    width: var(--size-icon-md);
+    height: var(--size-icon-md);
+  }
+  .\[\&\:\:-webkit-details-marker\]\:hidden::-webkit-details-marker {
+    display: none;
+  }
   .\[\.border-b\]\:pb-inset-xl:is(.border-b) {
     padding-bottom: var(--space-inset-xl);
+  }
+  .\[\&\>\*\]\:w-full > * {
+    width: 100%;
+  }
+  .\[\&\>\*\]\:data-\[slot\=field\]\:p-inset-lg > *[data-slot="field"] {
+    padding: var(--space-inset-lg);
+  }
+  .\[\&\>\.sr-only\]\:w-auto > .sr-only {
+    width: auto;
+  }
+  .\[\&\>\[data-slot\=field-group\]\]\:gap-gap-lg > [data-slot=field-group] {
+    gap: var(--space-gap-lg);
+  }
+  .\[\&\>\[data-slot\=field-label\]\]\:flex-auto > [data-slot=field-label] {
+    flex: auto;
+  }
+  .has-\[\>\[data-slot\=field-content\]\]\:\[\&\>\[role\=checkbox\]\,\[role\=radio\]\]\:mt-thin:has( > [data-slot=field-content]) > [role=checkbox], .has-\[\>\[data-slot\=field-content\]\]\:\[\&\>\[role\=checkbox\]\,\[role\=radio\]\]\:mt-thin:has( > [data-slot=field-content]) [role=radio] {
+    margin-top: var(--control-border-width);
+  }
+  .\[\&\>a\]\:underline > a {
+    text-decoration-line: underline;
+  }
+  .\[\&\>a\]\:underline-offset-\[var\(--space-inset-2xs\)\] > a {
+    text-underline-offset: var(--space-inset-2xs);
+  }
+  .\[\&\>a\:hover\]\:text-primary > a:hover {
+    color: var(--color-text-action-primary);
+  }
+  .\[\&\>svg\]\:pointer-events-none > svg {
+    pointer-events: none;
+  }
+  .\[\&\>svg\]\:size-icon-sm > svg {
+    width: var(--size-icon-sm);
+    height: var(--size-icon-sm);
+  }
+  [data-variant=legend] + .\[\[data-variant\=legend\]\+\&\]\:-mt-gap-xs {
+    margin-top: calc(var(--space-gap-xs) * -1);
+  }
+  @media (hover: hover) {
+    a.\[a\&\]\:hover\:bg-secondary-hover:hover {
+      background-color: var(--color-bg-action-secondary-hover);
+    }
   }
 }
 :root {
