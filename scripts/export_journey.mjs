@@ -229,7 +229,12 @@ async function escribirEstilo({ trabajo, pantallasHtml, comun, avisos, compile, 
   const caras = await fuentesLocales(familiasDelSistema(tokensCss, usaCodigo), comun, avisos)
   const compilador = await compile(`@import "./styles/globals.css";\n`, { base: trabajo, onDependency: () => {} })
   const scanner = new Scanner({})
-  const candidatos = scanner.scanFiles(Object.values(pantallasHtml).map((content) => ({ content, extension: "html" })))
+  // El HTML lleva «>», «&» y comillas escritos como &gt; &amp; &quot;: hay que deshacerlo antes de buscar clases, o
+  // las que los usan (has-[>[data-slot=field]]:border-thin, [&>*]:…) no se encuentran y el estilo sale sin ellas
+  // (pasaba en las opciones del onboarding: sin bordes ni separación).
+  const sinEntidades = (h) => h.replace(/&gt;/g, ">").replace(/&lt;/g, "<").replace(/&quot;/g, '"')
+    .replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, "&")
+  const candidatos = scanner.scanFiles(Object.values(pantallasHtml).map((h) => ({ content: sinEntidades(h), extension: "html" })))
   const css = compilador.build(candidatos)
   fs.writeFileSync(path.join(comun, "estilo.css"),
     `/* ${nombre}: estilos del sistema «${sistema}». Generado con scripts/export_journey.mjs. No editar a mano. */\n` +
@@ -404,6 +409,19 @@ function enlazar(html, links, archivo) {
   return { html: salida, faltan: links.filter((l) => !usados.has(normal(l.text))).map((l) => l.text) }
 }
 
+// Si la pantalla cambia en el móvil (useIsMobile), van las dos versiones y el tamaño de la ventana decide cuál se ve,
+// como en la web. La del móvil lleva sus id cambiados para que no se repitan.
+function vistaPorTamano(escritorio, movil, corte) {
+  if (escritorio === movil) return escritorio
+  const ids = new Set([...movil.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]))
+  const cambiar = (v) => v.split(" ").map((x) => (ids.has(x) ? `${x}--movil` : x)).join(" ")
+  const movilSinRepetir = movil.replace(/\s(id|for|aria-controls|aria-labelledby|aria-describedby)="([^"]+)"/g,
+    (_, attr, v) => ` ${attr}="${cambiar(v)}"`)
+  const estilo = `<style>[data-sim-vista]{display:contents}[data-sim-vista="movil"]{display:none}` +
+    `@media (max-width: calc(${corte} - 1px)){[data-sim-vista="escritorio"]{display:none}[data-sim-vista="movil"]{display:contents}}</style>`
+  return `${estilo}<div data-sim-vista="escritorio">${escritorio}</div><div data-sim-vista="movil">${movilSinRepetir}</div>`
+}
+
 function paginaPrototipo({ titulo, pantalla, cuerpo }) {
   // height:100% para que el «min-h-full» de los prototipos ocupe toda la ventana, como en la web
   return pagina({ titulo, pantalla, cuerpo }).replace("<html lang=\"es\">", "<html lang=\"es\" style=\"height:100%\">")
@@ -417,6 +435,26 @@ async function exportarPrototipo({ sistema, slug }, herramientas) {
   const trabajo = path.join(TMP, `prototipo--${sistema}--${slug}`)
   vaciar(trabajo)
   copiarCarpeta(kit, trabajo)
+  // Sin navegador, useIsMobile() siempre diría «no es móvil» y la pantalla saldría siempre como en el ordenador (la
+  // barra lateral abierta encima del contenido en el móvil). En la copia de trabajo se cambia por un interruptor
+  // para pintar cada pantalla de las dos formas (ver vistaPorTamano).
+  const ganchoMovil = path.join(trabajo, "hooks", "use-mobile.ts")
+  if (fs.existsSync(ganchoMovil))
+    fs.writeFileSync(ganchoMovil, "export function useIsMobile() {\n  return !!(globalThis as { __dscMovil?: boolean }).__dscMovil\n}\n")
+  // La barra lateral de la app (app-sidebar) no usa useIsMobile: mira su propio ancho al pintarse en el navegador
+  const barra = path.join(trabajo, "components", "custom", "app-sidebar.tsx")
+  if (fs.existsSync(barra))
+    fs.writeFileSync(barra, fs.readFileSync(barra, "utf8").replace("const [mobile, setMobile] = React.useState(false)",
+      "const [mobile, setMobile] = React.useState(!!(globalThis as { __dscMovil?: boolean }).__dscMovil)"))
+  // Dónde se pasa a móvil: el token layout-desktop (el de la barra lateral), y si no, 768px
+  const tokensTrabajo = path.join(trabajo, "styles", "tokens.css")
+  const tokens = fs.existsSync(tokensTrabajo) ? fs.readFileSync(tokensTrabajo, "utf8") : ""
+  const valor = (nombre) => {
+    const v = tokens.match(new RegExp(`--${nombre}:\\s*([^;]+);`))?.[1].trim()
+    const ref = v?.match(/^var\(--([\w-]+)\)$/)
+    return ref ? valor(ref[1]) : v
+  }
+  const corte = valor("layout-desktop") || "768px"
 
   const server = await createServer({
     root: trabajo, configFile: false, logLevel: "error", appType: "custom",
@@ -441,7 +479,12 @@ async function exportarPrototipo({ sistema, slug }, herramientas) {
     for (const p of screens) {
       let cuerpo
       try {
-        cuerpo = renderToStaticMarkup(createElement(Prototipo, { screen: p.id, go: () => {} }))
+        const pintar = (movil) => {
+          globalThis.__dscMovil = movil
+          try { return renderToStaticMarkup(createElement(Prototipo, { screen: p.id, go: () => {} })) }
+          finally { delete globalThis.__dscMovil }
+        }
+        cuerpo = vistaPorTamano(pintar(false), pintar(true), corte)
       } catch (e) {
         throw new ErrorJourney(`${donde}, pantalla «${p.id}»: ${e.message}`)
       }

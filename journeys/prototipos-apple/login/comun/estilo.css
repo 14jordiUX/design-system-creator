@@ -733,6 +733,61 @@
   .has-\[\[data-slot\]\[aria-invalid\=true\]\]\:border-destructive:has(:is([data-slot][aria-invalid=true])) {
     border-color: var(--color-border-feedback-danger-default);
   }
+  .has-\[\>\[data-align\=block-end\]\]\:h-auto:has( > [data-align=block-end]) {
+    height: auto;
+  }
+  .has-\[\>\[data-align\=block-end\]\]\:flex-col:has( > [data-align=block-end]) {
+    flex-direction: column;
+  }
+  .has-\[\>\[data-align\=block-start\]\]\:h-auto:has( > [data-align=block-start]) {
+    height: auto;
+  }
+  .has-\[\>\[data-align\=block-start\]\]\:flex-col:has( > [data-align=block-start]) {
+    flex-direction: column;
+  }
+  .has-\[\>\[data-slot\=field-content\]\]\:items-start:has( > [data-slot=field-content]) {
+    align-items: flex-start;
+  }
+  .has-\[\>\[data-slot\=field\]\]\:w-full:has( > [data-slot=field]) {
+    width: 100%;
+  }
+  .has-\[\>\[data-slot\=field\]\]\:flex-col:has( > [data-slot=field]) {
+    flex-direction: column;
+  }
+  .has-\[\>\[data-slot\=field\]\]\:rounded-control:has( > [data-slot=field]) {
+    border-radius: var(--radius-control);
+  }
+  .has-\[\>\[data-slot\=field\]\]\:border-thin:has( > [data-slot=field]) {
+    border-style: solid;
+    border-width: var(--control-border-width);
+  }
+  .has-\[\>button\]\:-mr-inset-xs:has( > button) {
+    margin-right: calc(var(--space-inset-xs) * -1);
+  }
+  .has-\[\>button\]\:-ml-inset-xs:has( > button) {
+    margin-left: calc(var(--space-inset-xs) * -1);
+  }
+  .has-\[\>kbd\]\:-mr-inset-2xs:has( > kbd) {
+    margin-right: calc(var(--space-inset-2xs) * -1);
+  }
+  .has-\[\>kbd\]\:-ml-inset-2xs:has( > kbd) {
+    margin-left: calc(var(--space-inset-2xs) * -1);
+  }
+  .has-\[\>svg\]\:grid-cols-\[var\(--size-icon-md\)_1fr\]:has( > svg) {
+    grid-template-columns: var(--size-icon-md) 1fr;
+  }
+  .has-\[\>svg\]\:gap-x-gap-md:has( > svg) {
+    column-gap: var(--space-gap-md);
+  }
+  .has-\[\>svg\]\:p-0:has( > svg) {
+    padding: 0px;
+  }
+  .has-\[\>svg\]\:px-inset-md:has( > svg) {
+    padding-inline: var(--space-inset-md);
+  }
+  .has-\[\>textarea\]\:h-auto:has( > textarea) {
+    height: auto;
+  }
   .aria-invalid\:border-destructive[aria-invalid="true"] {
     border-color: var(--color-border-feedback-danger-default);
   }
@@ -793,11 +848,105 @@
   .nth-last-2\:-mt-gap-2xs:nth-last-child(2) {
     margin-top: calc(var(--space-gap-2xs) * -1);
   }
+  .\[\&_p\]\:leading-prose p {
+    --tw-leading: var(--text-leading-prose);
+    line-height: var(--text-leading-prose);
+  }
+  .\[\&_svg\]\:pointer-events-none svg {
+    pointer-events: none;
+  }
+  .\[\&_svg\]\:size-icon-lg svg {
+    width: var(--size-icon-lg);
+    height: var(--size-icon-lg);
+  }
+  .\[\&_svg\]\:size-icon-md svg {
+    width: var(--size-icon-md);
+    height: var(--size-icon-md);
+  }
+  .\[\&_svg\]\:shrink-0 svg {
+    flex-shrink: 0;
+  }
+  .\[\&_svg\:not\(\[class\*\=\'size-\'\]\)\]\:size-icon-md svg:not([class*='size-']) {
+    width: var(--size-icon-md);
+    height: var(--size-icon-md);
+  }
   .\[\.border-b\]\:pb-inset-xl:is(.border-b) {
     padding-bottom: var(--space-inset-xl);
   }
   .\[\.border-t\]\:pt-inset-xl:is(.border-t) {
     padding-top: var(--space-inset-xl);
+  }
+  .\[\&\>\*\]\:w-full > * {
+    width: 100%;
+  }
+  .\[\&\>\*\]\:data-\[slot\=field\]\:p-inset-lg > *[data-slot="field"] {
+    padding: var(--space-inset-lg);
+  }
+  .\[\&\>\.sr-only\]\:w-auto > .sr-only {
+    width: auto;
+  }
+  .\[\&\>\[data-slot\=field-group\]\]\:gap-gap-lg > [data-slot=field-group] {
+    gap: var(--space-gap-lg);
+  }
+  .\[\&\>\[data-slot\=field-label\]\]\:flex-auto > [data-slot=field-label] {
+    flex: auto;
+  }
+  .has-\[\>\[data-slot\=field-content\]\]\:\[\&\>\[role\=checkbox\]\,\[role\=radio\]\]\:mt-thin:has( > [data-slot=field-content]) > [role=checkbox], .has-\[\>\[data-slot\=field-content\]\]\:\[\&\>\[role\=checkbox\]\,\[role\=radio\]\]\:mt-thin:has( > [data-slot=field-content]) [role=radio] {
+    margin-top: var(--control-border-width);
+  }
+  .\[\&\>a\]\:underline > a {
+    text-decoration-line: underline;
+  }
+  .\[\&\>a\]\:underline-offset-\[var\(--space-inset-2xs\)\] > a {
+    text-underline-offset: var(--space-inset-2xs);
+  }
+  .\[\&\>a\:hover\]\:text-primary > a:hover {
+    color: var(--color-text-action-primary);
+  }
+  .has-\[\>\[data-align\=block-end\]\]\:\[\&\>input\]\:pt-inset-md:has( > [data-align=block-end]) > input {
+    padding-top: var(--space-inset-md);
+  }
+  .has-\[\>\[data-align\=block-start\]\]\:\[\&\>input\]\:pb-inset-md:has( > [data-align=block-start]) > input {
+    padding-bottom: var(--space-inset-md);
+  }
+  .has-\[\>\[data-align\=inline-end\]\]\:\[\&\>input\]\:pr-inset-sm:has( > [data-align=inline-end]) > input {
+    padding-right: var(--space-inset-sm);
+  }
+  .has-\[\>\[data-align\=inline-start\]\]\:\[\&\>input\]\:pl-inset-sm:has( > [data-align=inline-start]) > input {
+    padding-left: var(--space-inset-sm);
+  }
+  .\[\&\>kbd\]\:rounded-fine > kbd {
+    border-radius: var(--radius-fine);
+  }
+  .\[\&\>svg\]\:pointer-events-none > svg {
+    pointer-events: none;
+  }
+  .\[\&\>svg\]\:size-icon-md > svg {
+    width: var(--size-icon-md);
+    height: var(--size-icon-md);
+  }
+  .\[\&\>svg\]\:size-icon-sm > svg {
+    width: var(--size-icon-sm);
+    height: var(--size-icon-sm);
+  }
+  .\[\&\>svg\]\:translate-y-inset-3xs > svg {
+    --tw-translate-y: var(--space-inset-3xs);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .\[\&\>svg\]\:text-current > svg {
+    color: currentcolor;
+  }
+  .\[\&\>svg\:not\(\[class\*\=\'size-\'\]\)\]\:size-icon-md > svg:not([class*='size-']) {
+    width: var(--size-icon-md);
+    height: var(--size-icon-md);
+  }
+  [data-variant=legend] + .\[\[data-variant\=legend\]\+\&\]\:-mt-gap-xs {
+    margin-top: calc(var(--space-gap-xs) * -1);
+  }
+  @media (hover: hover) {
+    a.\[a\&\]\:hover\:bg-secondary-hover:hover {
+      background-color: var(--color-bg-action-secondary-hover);
+    }
   }
 }
 :root {
@@ -1491,6 +1640,21 @@
   inherits: false;
   initial-value: solid;
 }
+@property --tw-translate-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
 @layer properties {
   @supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
     *, ::before, ::after, ::backdrop {
@@ -1513,6 +1677,9 @@
       --tw-ring-offset-color: #fff;
       --tw-ring-offset-shadow: 0 0 #0000;
       --tw-outline-style: solid;
+      --tw-translate-x: 0;
+      --tw-translate-y: 0;
+      --tw-translate-z: 0;
       --ds-font: initial;
     }
   }
